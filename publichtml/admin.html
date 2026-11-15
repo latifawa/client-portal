@@ -327,6 +327,7 @@
       return `<span class="badge ${colour}">${status}</span>`;
     }
 
+    // when the page opens: load each tab and connect its form
     document.addEventListener("DOMContentLoaded", () => {
       // Clients tab
       loadClients();
@@ -455,7 +456,7 @@
       }
     }
 
-    // UPDATE: save Ruba's decision
+    // UPDATE: save admins decision (Approved, In progress, Done or Declined) and a note
     async function saveDecision(event) {
       event.preventDefault();
       const requestId = document.getElementById("requestId").value;
@@ -534,12 +535,12 @@
       }
     }
 
-    // INSERT: Ruba sends a reply
+    // INSERT: admin sends a reply
     async function sendReply(event) {
       event.preventDefault();
 
       const replyData = {
-        user_id: currentUser.user_id,                               // Ruba (from session.js)
+        user_id: currentUser.user_id,                               // admin (from session.js)
         org_id: document.getElementById("replyClient").value,      // which client
         message: document.getElementById("replyText").value.trim(),
       };
@@ -563,6 +564,7 @@
         showAlert("Error: " + error.message, "danger");
       }
     }
+
     // ===== TICKETS TAB =====
 
     // SELECT: fill the table, the dropdown and the summary card

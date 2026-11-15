@@ -186,11 +186,12 @@
 
   <!-- Get the logged-in user's information -->
   <script src="js/session.js"></script>
-    <script>
+
+  <script>
     // the logged-in user (currentUser comes from session.js)
     const user = currentUser;
 
-    // pick the badge color for each status
+    /// badge colour for each request status
     function statusBadge(status) {
       if (status == "Pending") return `<span class="badge bg-secondary">Pending</span>`;
       if (status == "In progress") return `<span class="badge bg-dark">In progress</span>`;

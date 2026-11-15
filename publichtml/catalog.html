@@ -112,7 +112,7 @@
           <section class="section-black p-4 p-lg-5 mt-4 mb-4 d-none" id="featuredBanner">
             <p class="label-small text-gradient mb-3">Recommended for you</p>
             <h2 class="display-6 text-gradient" id="featuredName"></h2>
-            <p class="text-gray mb-4" id="featuredText"></p>            
+            <p class="text-gray mb-4" id="featuredText"></p>
             <a href="#" class="btn btn-lime" id="featuredLink">Request this</a>
           </section>
 
@@ -136,7 +136,7 @@
   <script src="js/session.js"></script>
 
   <script>
-        // Get this client's recommended feature for the banner
+    // banner: this client's "New feature" suggestion, hidden if none
     async function loadFeatured() {
       try {
         var orgId = currentUser.org_id;
@@ -156,7 +156,7 @@
         console.log("Featured banner error:", error);
       }
     }
-    // Get the features from the database
+    // feature cards: "Request this" or "Requested" if the client already asked
     async function loadFeatures() {
 
       try {
@@ -171,11 +171,11 @@
 
         var pendingResponse = await fetch("/data/pending-features/" + orgId);
         var pendingFeatures = await pendingResponse.json();
-        
+
 
         // Find the area for the feature cards
         var featureCards = document.getElementById("featureCards");
-        
+
 
         // Remove the loading message
         featureCards.innerHTML = "";
@@ -185,7 +185,7 @@
 
           var feature = features[i];
 
-                  
+
           // Check whether this feature already has an open request
           var requestStatus = "";
 
@@ -203,7 +203,7 @@
             requestButton = `<a href="feature-details.html?feature_id=${feature.feature_id}"
                       class="btn btn-dark">Request this</a>`;
           }
-          
+
 
           featureCards.innerHTML += `
                     <div class="col-md-6 col-xl-4 mb-3">
@@ -221,7 +221,7 @@
                     </div>
                 `;
         }
-        
+
 
       } catch (error) {
         console.log(error);
@@ -231,8 +231,8 @@
     }
 
     // Run the function when the page opens
-     loadFeatured();
-     loadFeatures();
+    loadFeatured();
+    loadFeatures();
   </script>
 
 

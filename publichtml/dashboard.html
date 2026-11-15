@@ -224,7 +224,7 @@
 
   <!-- Our line chart: drawn inside <canvas id="apiChart"> -->
   <script>
-    // Get weekly usage data from MySQL
+    // chart: weekly data queries from weekly_usage
     async function loadWeeklyChart() {
       try {
         var orgId = currentUser.org_id;
@@ -262,11 +262,11 @@
   </script>
 
   <script>
-    // Display the logged-in user's first name
+    // first name in the greeting
     document.getElementById("greetingName").textContent =
       currentUser.full_name.split(" ")[0];
 
-    // Get Dashboard numbers from MySQL
+    // the 4 cards: queries, users, data sources, features
     async function loadDashboardNumbers() {
       try {
         var orgId = currentUser.org_id;
@@ -296,7 +296,7 @@
   </script>
 
   <script>
-    // Get the organization's features from MySQL
+    // features table: usage vs plan limit, % worked out here
     async function loadOrgFeatures() {
       try {
         var orgId = currentUser.org_id;
@@ -340,7 +340,7 @@
   </script>
 
   <script>
-    // Get setup progress from MySQL
+    // setup box: % and next step, worked out from setup_steps
     async function loadSetupProgress() {
       try {
         var orgId = currentUser.org_id;
@@ -387,7 +387,7 @@
   </script>
 
   <script>
-    // Get Dashboard suggestions from MySQL
+    // first 2 suggestions, the rest are on suggestions.html
     async function loadDashboardSuggestions() {
       try {
         var orgId = currentUser.org_id;

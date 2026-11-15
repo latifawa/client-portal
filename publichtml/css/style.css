@@ -272,11 +272,22 @@ a {
 
 /* 9. Home: hero image */
 
-/* rounded corners on the hero image */
+/* hero image: no box, it fades to nothing before it reaches its edges */
 .hero-img {
-  border-radius: 32px;
+  -webkit-mask-image: radial-gradient(closest-side, black 60%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 60%, transparent 100%);
+}
+/* home hero: black with a soft teal glow behind the image */
+.hero-section {
+  background: radial-gradient(circle at 75% 50%, rgba(58, 134, 157, 0.18), transparent 45%),
+              #050505;
 }
 
+
+
+.hero-img {
+  animation: float 6s ease-in-out infinite;
+}
 
 /* 10. Home: five stages */
 
@@ -394,15 +405,29 @@ a {
 
 /* 14. Login */
 
-/* left black panel: tall enough to fill most of the screen */
+/* left black panel: black with a soft teal and green glow (HUMAIN colours) */
 .login-panel {
-  min-height: 80vh;
+  background: radial-gradient(circle at 15% 85%, rgba(58, 134, 157, 0.35), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(96, 209, 160, 0.18), transparent 40%),
+              #050505;
 }
 
-/* right form box */
+/* tall panel only on big screens, so on phones the form isn't pushed far down */
+@media (min-width: 992px) {
+  .login-panel {
+    min-height: 80vh;
+  }
+}
+
+/* right form box: a white card that fades up when the page opens */
 .login-box {
   width: 100%;
   max-width: 460px;
+  background-color: #ffffff;
+  padding: 48px 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+  position: relative;
+  animation: fadeUp 0.8s both;
 }
 
 /* headings: big and thin */
@@ -420,10 +445,16 @@ a {
   font-weight: 500;
 }
 
-
 /* 15. Pagination: black instead of Bootstrap blue */
 
 .page-item.active .page-link {
   background-color: #141416;
   border-color: #141416;
+}
+
+/* the eye button next to the password: same gray as the field */
+.login-box .password-toggle {
+  background-color: #f4f4f4;
+  border: 1px solid #f4f4f4;
+  padding: 0 16px;
 }

@@ -18,14 +18,14 @@ if (currentUser && currentUser.role != "Staff" && onAdminPage) {
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!currentUser) return;
-  // 3. fill the sidebar (only on pages that have these ids)
+  // 3. fill the sidebar 
   if (document.getElementById("orgName")) {
     document.getElementById("orgName").textContent = currentUser.org_name;
   }
   if (document.getElementById("orgPlan")) {
     document.getElementById("orgPlan").textContent = currentUser.plan + " plan";
   }
-    if (document.getElementById("userName")) {
+  if (document.getElementById("userName")) {
     // first name only, the sidebar is narrow
     document.getElementById("userName").textContent = currentUser.full_name.split(" ")[0];
   }

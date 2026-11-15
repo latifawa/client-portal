@@ -143,11 +143,11 @@
   <!-- Get the logged-in user's information -->
   <script src="js/session.js"></script>
 
-    <script>
+  <script>
     // the logged-in user (currentUser comes from session.js)
     const user = currentUser;
 
-    // the button text for each type of suggestion (the table has no button column)
+    // button text for each suggestion type
     const buttonText = {
       "Upgrade": "Ask about upgrading",
       "New feature": "View in catalog",
@@ -155,13 +155,13 @@
       "Tip": "Book a session"
     };
 
-    // when the page opens: fill the heading and load the cards
+    // when the page opens: org name in the heading, then the cards
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("suggestOrgName").textContent = user.org_name;
       loadSuggestions();
     });
 
-    // SELECT: get the suggestion cards of this organization
+    // suggestion cards: type, title, details, the rule, and the button
     async function loadSuggestions() {
       const cards = document.getElementById("suggestionCards");
 
@@ -175,7 +175,7 @@
           return;
         }
 
-        // nothing yet? show a friendly line
+        // nothing yet? show a another line
         if (result.data.length == 0) {
           cards.innerHTML = `<p class="text-gray">No suggestions right now.</p>`;
           return;

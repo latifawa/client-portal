@@ -258,6 +258,7 @@
   <script src="js/bootstrap.bundle.min.js"></script>
 
   <!-- Bootstrap JavaScript -->
+  <!-- if someone is already logged in, change the two “Log in” buttons into “Go to my hub” -->
   <script>
     const savedUser = JSON.parse(localStorage.getItem("user"));
     if (savedUser) {
@@ -273,7 +274,7 @@
       footerButton.href = hubPage;
     }
   </script>
-  
+
 </body>
 
 </html>
