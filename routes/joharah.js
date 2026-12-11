@@ -13,6 +13,12 @@ module.exports = function (app, dbCon) {
     if (!req.body.use_for || req.body.use_for.trim().length < 5) {
       return res.status(400).send({ success: false, message: "Please tell us what you will use it for (at least 5 characters)" });
     }
+    // prevent start dates in the past
+    const today = new Date();
+    const localDate= new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    if (req.body.start_date && req.body.start_date < localDate) {
+      return res.status(400).send({ success: false, message: "Please select today's date or a future date." });
+    }
 
     // step 1: find the name of the chosen feature (it becomes the request title)
     let featureQuery = "SELECT feature_name FROM features WHERE feature_id = ?";

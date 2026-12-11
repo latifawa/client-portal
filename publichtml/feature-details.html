@@ -224,6 +224,20 @@
     // when the page opens: fill the dropdown and connect the form
     document.addEventListener("DOMContentLoaded", () => {
       loadFeatures();
+      
+      // prevent selecting past dates
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+
+      document.getElementById("startDate").min = localDate;
+      document.getElementById("startDate").addEventListener("invalid", function () {
+        if (this.validity.rangeUnderflow) {
+        this.setCustomValidity("Please select today's date or a future date.");
+        }
+      });
+      document.getElementById("startDate").addEventListener("input", function () {
+        this.setCustomValidity("");
+      });
       document.getElementById("requestForm").addEventListener("submit", sendRequest);
     });
 
